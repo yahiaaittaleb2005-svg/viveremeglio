@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<section class="card">
+<h1>Planner Vivere Meglio</h1>
+<p>Prezzo: 9€</p>
+<button id="buy">Paga ora</button>
+</section>
+
+<script>
+document.getElementById("buy").onclick = async () => {
+  const res = await fetch("/api/create-checkout");
+  const data = await res.json();
+  window.location.href = data.url;
+};
+</script>
+
+</body>
+</html>
